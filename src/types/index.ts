@@ -1,0 +1,11 @@
+export type { HeroBanner } from "./heroBannerType";
+export type { Room } from "./roomsType";
+export type { Service, DashboardQuickAction } from "./servicesType";
+export type { Promotion } from "./promotionType";
+export type { Testimonial } from "./testimonialType";
+export type { BrandStory } from "./legacyType";
+export type { ContactPage } from "./contactType";
+export type { FaqEntity } from "./faqType";
+export type { PrivacyPolicyEntity } from "./privacyType";
+export type { User } from "./userTpe";
+export type { Booking } from "./Booking";

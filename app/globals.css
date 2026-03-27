@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* 1. CONFIGURATION: Menentukan variabel warna dan font */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ffffff;
+  --amber-500: #f59e0b;
+  --slate-800: #1e293b;
+  
+  /* Sinkronisasi dengan variable font dari layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-serif);
 }
 
+/* 2. THEME CUSTOMIZATION: Daftarkan variabel ke dalam Tailwind Theme */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-amber-500: var(--amber-500);
+  --color-slate-800: var(--slate-800);
+  
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  
+  /* Tambahkan animasi kustom jika diperlukan */
+  --animate-reveal: reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 3. BASE STYLES: Reset dan settingan global */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Semua heading otomatis pakai Serif */
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  /* Custom Scrollbar biar nggak ngerusak estetika */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a1a1a;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f59e0b;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 4. UTILITIES: Efek khusus L'Éclat */
+@layer utilities {
+  .text-luxury-gradient {
+    @apply bg-gradient-to-b from-white to-white/40 bg-clip-text text-transparent;
+  }
+
+  .mask-reveal {
+    mask-image: linear-gradient(to bottom, black 0%, black 100%);
+    animation: reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes reveal {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }

@@ -1,0 +1,211 @@
+"use client";
+
+import React, { useMemo, useRef, useState } from "react";
+import { useParams, notFound } from "next/navigation";
+import { users } from "@/src/data/data";
+import { 
+  Camera, 
+  Save, 
+  ArrowLeft,
+  ShieldCheck
+} from "lucide-react";
+import Link from "next/link";
+
+export default function EditProfilePage() {
+  const params = useParams<{ id: string }>();
+  const id = params?.id;
+
+  const user = useMemo(() => {
+    return users.find((u) => u.id === id);
+  }, [id]);
+
+  if (!id || !user) {
+    notFound();
+  }
+
+  const nameParts = user.name.split(" ");
+  const firstName = nameParts[0] || "";
+  const lastName = nameParts.slice(1).join(" ") || "";
+
+  // 🔥 FILE HANDLER
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    if (selectedFile) {
+      formData.append("profileImage", selectedFile);
+    }
+
+    console.log("FORM DATA:");
+    for (const pair of formData.entries()) {
+      console.log(pair[0], pair[1]);
+    }
+  };
+
+  return (
+    <main className="min-h-screen grid lg:grid-cols-2 bg-[#050505] overflow-hidden selection:bg-amber-500/30 font-sans">
+
+      {/* 🔥 HIDDEN FILE INPUT */}
+      <input
+        type="file"
+        accept="image/png, image/jpeg"
+        ref={fileInputRef}
+        className="hidden"
+        onChange={(e) => {
+          if (e.target.files && e.target.files[0]) {
+            setSelectedFile(e.target.files[0]);
+          }
+        }}
+      />
+      
+      {/* --- LEFT SIDE: ARTISTIC PREVIEW --- */}
+      <div className="hidden lg:block relative overflow-hidden border-r border-white/5">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-amber-500/[0.03] blur-[120px] rounded-full" />
+        
+        <div className="absolute inset-0 bg-black/60 z-10" />
+        
+        <img 
+          src={selectedFile ? URL.createObjectURL(selectedFile) : user.profileImage}
+          className="absolute inset-0 w-full h-full object-cover grayscale opacity-30 scale-110"
+          alt="Identity Background"
+        />
+
+        <div className="absolute inset-0 z-20 p-20 pt-32 flex flex-col justify-between">
+          
+          <Link href="/account" className="group inline-flex items-center gap-4 text-[9px] font-bold uppercase tracking-[0.5em] text-slate-500 hover:text-amber-500 transition-all">
+            <ArrowLeft size={14} className="group-hover:-translate-x-2 transition-transform" /> 
+            Return to Dashboard Account
+          </Link>
+
+          <div className="space-y-12">
+            <div className="relative inline-block">
+              <div className="w-64 h-80 overflow-hidden border border-white/10 relative bg-zinc-900 shadow-2xl">
+                <img 
+                   src={selectedFile ? URL.createObjectURL(selectedFile) : user.profileImage}
+                   className="w-full h-full object-cover grayscale opacity-80"
+                   alt="Main Profile Preview"
+                />
+              </div>
+
+              <div className="mt-6 flex flex-col items-start gap-4">
+                <button 
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex items-center gap-3 group"
+                >
+                    <div className="p-3 border border-white/10 group-hover:border-amber-500 transition-colors">
+                        <Camera className="text-slate-500 group-hover:text-amber-500 transition-colors" size={16} />
+                    </div>
+                    <div className="text-left">
+                        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white">Update Portrait</p>
+                        <p className="text-[8px] uppercase tracking-[0.2em] text-slate-600">Max size 2MB — JPG, PNG</p>
+                    </div>
+                </button>
+              </div>
+
+              <div className="absolute -bottom-16 -right-24 text-[12vw] font-serif italic text-white/[0.03] leading-none select-none pointer-events-none">
+                Self.
+              </div>
+            </div>
+            
+            <div className="space-y-4 relative z-10 pt-8">
+              <h2 className="text-6xl font-serif text-white tracking-tighter leading-tight">
+                {firstName} <span className="italic text-slate-800">{lastName}.</span>
+              </h2>
+              <p className="text-slate-500 text-[9px] uppercase tracking-[0.5em] leading-relaxed max-w-xs font-bold">
+                Member since {new Date(user.createdAt).getFullYear()} — Refinement in Progress
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* --- RIGHT SIDE: THE FORM --- */}
+      <div className="flex items-center justify-center p-8 md:p-24 bg-[#080808] relative">
+        <Link href={`/account/${user.id}`} className="lg:hidden absolute top-8 left-8 text-slate-500">
+          <ArrowLeft size={20} />
+        </Link>
+
+        <div className="w-full max-w-md space-y-16">
+          
+          <div className="space-y-4">
+            <span className="text-amber-500 font-bold tracking-[0.8em] uppercase text-[9px]">
+              Profile Settings
+            </span>
+            <h1 className="text-5xl md:text-6xl font-serif text-white tracking-tighter leading-none">
+              Update <br /> <span className="italic text-slate-800 font-light text-6xl">Identity.</span>
+            </h1>
+          </div>
+
+          <form className="space-y-10" onSubmit={handleSubmit}>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-3 group">
+                <label className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-600 group-focus-within:text-amber-500 transition-colors">First Name</label>
+                <input 
+                  name="firstName"
+                  type="text" 
+                  defaultValue={firstName}
+                  className="w-full bg-transparent border-b border-white/5 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all font-serif italic tracking-wide" 
+                />
+              </div>
+              <div className="space-y-3 group">
+                <label className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-600 group-focus-within:text-amber-500 transition-colors">Last Name</label>
+                <input 
+                  name="lastName"
+                  type="text" 
+                  defaultValue={lastName}
+                  className="w-full bg-transparent border-b border-white/5 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all font-serif italic tracking-wide" 
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3 group">
+              <label className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-600 group-focus-within:text-amber-500 transition-colors">Email Address</label>
+              <input 
+                name="email"
+                type="email" 
+                defaultValue={user.email}
+                className="w-full bg-transparent border-b border-white/5 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all font-serif italic tracking-wide" 
+              />
+            </div>
+
+            <div className="space-y-3 group">
+              <label className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-600 group-focus-within:text-amber-500 transition-colors">Mobile Number</label>
+              <input 
+                name="phone"
+                type="text" 
+                defaultValue="+62 812 3456 7890"
+                className="w-full bg-transparent border-b border-white/5 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all font-serif italic tracking-wide" 
+              />
+            </div>
+
+            <div className="pt-10 space-y-4">
+              <button type="submit" className="w-full py-6 bg-white text-black text-[10px] font-bold uppercase tracking-[0.5em] hover:bg-amber-600 hover:text-white transition-all duration-700 flex items-center justify-center gap-4 group">
+                Commit Changes 
+                <Save size={14} className="group-hover:scale-110 transition-transform" />
+              </button>
+              
+              <Link 
+                href={`/account/${user.id}`}
+                className="w-full py-6 border border-white/5 text-slate-500 text-[10px] font-bold uppercase tracking-[0.5em] hover:border-red-500/20 hover:text-red-500 transition-all flex items-center justify-center"
+              >
+                Discard Changes
+              </Link>
+            </div>
+          </form>
+
+          <div className="flex items-center justify-center gap-3 opacity-30 pt-4">
+            <ShieldCheck size={14} className="text-amber-500" />
+            <p className="text-[8px] tracking-[0.4em] uppercase font-bold text-white">
+              Secured by L'Éclat Vault
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
