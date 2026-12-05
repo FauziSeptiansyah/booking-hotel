@@ -1,12 +1,17 @@
 export interface Promotion {
   id: number;
   slug: string;
-  name: string;
-  headline: string;
-  summary: string;          // short seo preview
-  description: string;      // long content
+  nameId: string;
+  nameEn: string;
+  headlineId: string;
+  headlineEn: string;
+  summaryId: string;          // short seo preview
+  summaryEn: string;
+  descriptionId: string;      // long content
+  descriptionEn: string;
   callToAction: {
-    label: string;
+    labelId: string;
+    labelEn: string;
     url: string;
   };
   discountPercentage?: number;

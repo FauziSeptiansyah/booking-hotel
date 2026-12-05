@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   passwordHash: string;
+  phone: string | null;
   profileImage: string | null;
   role: UserRole;
   isActive: boolean;

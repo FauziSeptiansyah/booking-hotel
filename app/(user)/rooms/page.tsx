@@ -1,50 +1,83 @@
 "use client";
-import React, { useState, useMemo, useEffect } from "react";
+import React, { Suspense, useState, useMemo, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Maximize2, Users2, ArrowRight, ChevronDown } from "lucide-react";
-import { rooms } from "@/src/data/data";
+import { getRooms } from "@/src/features/rooms/api/rooms.api";
+import type { Room, RoomType } from "@/src/types";
 import Link from "next/link";
 import { Pagination } from "@/src/components/ui/Pagination";
+import { useLanguage } from "@/src/context/LanguageContext";
+import { pickLocale } from "@/src/lib/locale.helper";
 
 export default function RoomListing() {
+  return (
+    <Suspense fallback={null}>
+      <RoomListingContent />
+    </Suspense>
+  );
+}
+
+type FilterKey = "all" | RoomType;
+type SortKey = "default" | "nameAsc" | "nameDesc" | "priceAsc" | "priceDesc";
+
+const FILTER_KEYS: FilterKey[] = ["all", "master", "villa", "private"];
+const SORT_KEYS: SortKey[] = ["default", "nameAsc", "nameDesc", "priceAsc", "priceDesc"];
+
+function normalizeFilterParam(value: string): FilterKey {
+  const lower = value.toLowerCase();
+  return (FILTER_KEYS as string[]).includes(lower) ? (lower as FilterKey) : "all";
+}
+
+function RoomListingContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { lang, dict } = useLanguage();
 
   // --- GET PARAMS FROM URL ---
   const queryName = searchParams.get("slug") || searchParams.get("name") || "";
-  const queryType = searchParams.get("type") || "All Suites";
+  const queryType = normalizeFilterParam(searchParams.get("type") || "all");
   const queryCapacity = searchParams.get("guests") || searchParams.get("capacity") || "0";
 
   // --- STATES ---
+  const [rooms, setRooms] = useState<Room[] | null>(null);
   // Default active filter
-  const [activeFilter, setActiveFilter] = useState(queryType);
-  const [sortBy, setSortBy] = useState("Default");
+  const [activeFilter, setActiveFilter] = useState<FilterKey>(queryType);
+  const [sortBy, setSortBy] = useState<SortKey>("default");
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
-  // Sync state jika URL berubah (User Search Ulang)
   useEffect(() => {
-    if (queryType) setActiveFilter(queryType);
+    getRooms().then(setRooms);
+  }, []);
+
+  // Sync state jika URL berubah (User Search Ulang) — pola "adjusting state during
+  // render" ala React, bukan lewat useEffect, supaya tidak memicu render effect ganda.
+  const searchKey = `${queryType}|${queryName}|${queryCapacity}`;
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
+  if (searchKey !== prevSearchKey) {
+    setPrevSearchKey(searchKey);
+    setActiveFilter(queryType);
     setCurrentPage(1);
-  }, [queryType, queryName, queryCapacity]);
+  }
 
   // --- LOGIC: FILTER & SORT ---
   const processedRooms = useMemo(() => {
+    if (!rooms) return [];
+
     // 1. FILTER BY CATEGORY (Tabs)
     let result =
-      activeFilter === "All Suites"
-        ? [...rooms]
-        : rooms.filter((room) =>
-            room.type.toLowerCase().includes(activeFilter.toLowerCase()),
-          );
+      activeFilter === "all" ? [...rooms] : rooms.filter((room) => room.type === activeFilter);
 
-    // 2. FILTER BY SEARCH NAME/SLUG (From SearchBar)
+    // 2. FILTER BY SEARCH NAME/SLUG (From SearchBar) — cek kedua bahasa supaya
+    // pencarian tetap berfungsi terlepas dari bahasa aktif saat ini.
     if (queryName) {
+      const q = queryName.toLowerCase();
       result = result.filter(
         (room) =>
-          room.name.toLowerCase().includes(queryName.toLowerCase()) ||
-          room.slug.toLowerCase().includes(queryName.toLowerCase()),
+          room.nameId.toLowerCase().includes(q) ||
+          room.nameEn.toLowerCase().includes(q) ||
+          room.slug.toLowerCase().includes(q),
       );
     }
 
@@ -55,26 +88,26 @@ export default function RoomListing() {
       );
     }
 
-    // 4. SORTING
+    // 4. SORTING — nama diurutkan berdasarkan field bahasa yang sedang aktif.
     const sortedResult = [...result];
     switch (sortBy) {
-      case "Name: A - Z":
-        sortedResult.sort((a, b) => a.name.localeCompare(b.name));
+      case "nameAsc":
+        sortedResult.sort((a, b) => pickLocale(lang, a.nameId, a.nameEn).localeCompare(pickLocale(lang, b.nameId, b.nameEn)));
         break;
-      case "Name: Z - A":
-        sortedResult.sort((a, b) => b.name.localeCompare(a.name));
+      case "nameDesc":
+        sortedResult.sort((a, b) => pickLocale(lang, b.nameId, b.nameEn).localeCompare(pickLocale(lang, a.nameId, a.nameEn)));
         break;
-      case "Price: Low to High":
+      case "priceAsc":
         sortedResult.sort((a, b) => a.price - b.price);
         break;
-      case "Price: High to Low":
+      case "priceDesc":
         sortedResult.sort((a, b) => b.price - a.price);
         break;
       default:
         break;
     }
     return sortedResult;
-  }, [activeFilter, sortBy, queryName, queryCapacity]);
+  }, [rooms, activeFilter, sortBy, queryName, queryCapacity, lang]);
 
   // --- LOGIC: PAGINATION ---
   const totalPages = Math.ceil(processedRooms.length / itemsPerPage);
@@ -84,7 +117,7 @@ export default function RoomListing() {
   }, [processedRooms, currentPage]);
 
   // --- HANDLERS ---
-  const handleFilterChange = (filter: string) => {
+  const handleFilterChange = (filter: FilterKey) => {
     setActiveFilter(filter);
     setCurrentPage(1);
   };
@@ -94,6 +127,9 @@ export default function RoomListing() {
     window.scrollTo({ top: 400, behavior: "smooth" });
   };
 
+  const filterLabel = (key: FilterKey) => dict.rooms.filters[key];
+  const sortLabel = (key: SortKey) => dict.rooms.sort[key];
+
   return (
     <main className="bg-[#050505] text-white min-h-screen pb-40 selection:bg-amber-500/30">
       {/* --- HEADER & FILTERS --- */}
@@ -101,21 +137,21 @@ export default function RoomListing() {
         <div className="flex flex-col space-y-20">
           <div className="relative">
             <span className="absolute -top-16 left-0 text-[12vw] font-serif italic text-white/[0.02] leading-none uppercase pointer-events-none whitespace-nowrap">
-              Collection
+              {dict.rooms.eyebrow}
             </span>
             <h1 className="text-7xl md:text-[110px] font-serif leading-none tracking-tighter relative z-10">
-              Our <br />{" "}
-              <span className="italic text-slate-700">Sanctuaries.</span>
+              {dict.rooms.titleLine1} <br />{" "}
+              <span className="italic text-slate-700">{dict.rooms.titleLine2}</span>
             </h1>
             {/* Status pencarian jika ada filter dari SearchBar */}
             {(queryName ||
               (queryCapacity !== "0" && queryCapacity !== null)) && (
               <div className="mt-8 flex items-center gap-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-amber-500/80">
-                  Filtered by: {queryName && `"${queryName}"`}{" "}
+                  {dict.rooms.filteredByPrefix} {queryName && `"${queryName}"`}{" "}
                   {queryCapacity !== "0" &&
                     queryCapacity !== null &&
-                    `• Min. ${queryCapacity} Guests`}
+                    `• ${dict.rooms.minGuestsTemplate.replace("{count}", queryCapacity)}`}
                 </p>
 
                 <button
@@ -123,7 +159,7 @@ export default function RoomListing() {
                   className="group flex items-center gap-2 px-3 py-1 border border-white/10 hover:border-amber-500/50 transition-colors"
                 >
                   <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-slate-500 group-hover:text-amber-500">
-                    Clear Filter
+                    {dict.rooms.clearFilter}
                   </span>
                   <div className="w-3 h-3 flex items-center justify-center">
                     <span className="text-[10px] text-slate-500 group-hover:text-amber-500">
@@ -139,14 +175,14 @@ export default function RoomListing() {
             {/* CUSTOM SORT DROPDOWN */}
             <div className="flex items-center gap-6 relative">
               <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-amber-500/60">
-                Sort by
+                {dict.rooms.sortByLabel}
               </span>
               <div className="relative">
                 <button
                   onClick={() => setIsSortOpen(!isSortOpen)}
                   className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 hover:text-amber-500 transition-colors"
                 >
-                  {sortBy}
+                  {sortLabel(sortBy)}
                   <ChevronDown
                     size={10}
                     className={`text-amber-500/60 transition-transform ${isSortOpen ? "rotate-180" : ""}`}
@@ -160,13 +196,7 @@ export default function RoomListing() {
                       onClick={() => setIsSortOpen(false)}
                     />
                     <div className="absolute top-full left-0 mt-6 w-56 bg-[#0a0a0a] border border-white/10 py-4 z-40 shadow-2xl backdrop-blur-xl">
-                      {[
-                        "Default",
-                        "Name: A - Z",
-                        "Name: Z - A",
-                        "Price: Low to High",
-                        "Price: High to Low",
-                      ].map((option) => (
+                      {SORT_KEYS.map((option) => (
                         <button
                           key={option}
                           className={`w-full text-left px-6 py-3 text-[9px] font-bold uppercase tracking-[0.2em] transition-colors ${
@@ -180,7 +210,7 @@ export default function RoomListing() {
                             setCurrentPage(1);
                           }}
                         >
-                          {option}
+                          {sortLabel(option)}
                         </button>
                       ))}
                     </div>
@@ -191,21 +221,16 @@ export default function RoomListing() {
 
             {/* CATEGORY FILTER */}
             <div className="flex flex-wrap gap-8">
-              {["All Suites", "Master", "Villa", "Private"].map((filter) => (
+              {FILTER_KEYS.map((filter) => (
                 <button
                   key={filter}
                   onClick={() => handleFilterChange(filter)}
                   className={`text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 relative pb-1 ${
-                    activeFilter.toLowerCase().includes(filter.toLowerCase()) ||
-                    (activeFilter === "All Suites" && filter === "All Suites")
-                      ? "text-white"
-                      : "text-slate-600 hover:text-white"
+                    activeFilter === filter ? "text-white" : "text-slate-600 hover:text-white"
                   }`}
                 >
-                  {filter}
-                  {(activeFilter.toLowerCase().includes(filter.toLowerCase()) ||
-                    (activeFilter === "All Suites" &&
-                      filter === "All Suites")) && (
+                  {filterLabel(filter)}
+                  {activeFilter === filter && (
                     <span className="absolute bottom-0 left-0 w-full h-[1px] bg-amber-500" />
                   )}
                 </button>
@@ -214,7 +239,7 @@ export default function RoomListing() {
 
             <div className="ml-auto hidden lg:block text-right">
               <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-slate-700 italic">
-                {processedRooms.length} Available Units
+                {processedRooms.length} {dict.rooms.availableUnitsSuffix}
               </span>
             </div>
           </div>
@@ -223,16 +248,21 @@ export default function RoomListing() {
 
       {/* --- ROOM LISTING (Interlocking Grid) --- */}
       <section className="mt-20 px-6 md:px-12 max-w-[1600px] mx-auto min-h-[60vh]">
-        {processedRooms.length > 0 ? (
+        {rooms === null ? (
+          <div className="h-[40vh] flex items-center justify-center">
+            <p className="font-serif italic text-xl text-slate-600">{dict.rooms.curating}</p>
+          </div>
+        ) : processedRooms.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 lg:gap-x-16 gap-y-32">
             {currentData.map((room, i) => {
               const isRight = i % 2 !== 0;
               const globalIndex = (currentPage - 1) * itemsPerPage + i + 1;
+              const roomName = pickLocale(lang, room.nameId, room.nameEn);
 
               return (
                 <div
                   key={room.id || i}
-                  className={`relative flex flex-col ${room.span || "md:col-span-6"} ${isRight ? "md:mt-24" : ""}`}
+                  className={`relative flex flex-col md:col-span-6 ${isRight ? "md:mt-24" : ""}`}
                 >
                   <div className="relative group overflow-hidden bg-zinc-900 border border-white/5">
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-1000 z-10" />
@@ -240,7 +270,7 @@ export default function RoomListing() {
                       <img
                         src={room.gallery[0].url}
                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[2s] ease-out group-hover:scale-105"
-                        alt={room.gallery[0].alt}
+                        alt={pickLocale(lang, room.gallery[0].altId, room.gallery[0].altEn)}
                       />
                     </div>
                     <div className="absolute bottom-6 left-6 z-20">
@@ -263,7 +293,7 @@ export default function RoomListing() {
 
                     <div className="flex justify-between items-start gap-4">
                       <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif italic leading-none tracking-tighter">
-                        {room.name}
+                        {roomName}
                       </h3>
                       <Link
                         href={`/rooms/${room.slug}`}
@@ -278,7 +308,7 @@ export default function RoomListing() {
                         <Maximize2 size={10} /> {room.sizeSqm} M²
                       </span>
                       <span className="flex items-center gap-2 italic">
-                        <Users2 size={10} /> {room.maxGuests} Guests
+                        <Users2 size={10} /> {room.maxGuests} {dict.rooms.guestsLabel}
                       </span>
                     </div>
                   </div>
@@ -289,13 +319,13 @@ export default function RoomListing() {
         ) : (
           <div className="h-[40vh] flex flex-col items-center justify-center text-center">
             <p className="font-serif italic text-2xl text-slate-500">
-              No sanctuaries match your criteria.
+              {dict.rooms.noMatch}
             </p>
             <button
-              onClick={() => (window.location.href = "/rooms")}
+              onClick={() => router.push("/rooms")}
               className="mt-6 text-[9px] font-bold uppercase tracking-[0.5em] text-amber-500 border-b border-amber-500/30 pb-1"
             >
-              Reset Discovery
+              {dict.rooms.resetDiscovery}
             </button>
           </div>
         )}

@@ -1,24 +1,67 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { useParams, notFound } from "next/navigation";
-import { rooms } from "@/src/data/data";
-import { Calendar, ArrowLeft, Maximize2 } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useParams, useRouter, notFound } from "next/navigation";
+import { getRoomBySlug } from "@/src/features/rooms/api/rooms.api";
+import type { Room } from "@/src/types";
+import { Calendar, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useLanguage } from "@/src/context/LanguageContext";
+import { pickLocale } from "@/src/lib/locale.helper";
+
+function todayPlus(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function diffInNights(checkIn: string, checkOut: string): number {
+  const start = new Date(checkIn);
+  const end = new Date(checkOut);
+  const diffDays = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+  return diffDays > 0 ? diffDays : 1;
+}
 
 export default function RoomDetail() {
   const params = useParams<{ slug: string }>();
+  const router = useRouter();
   const slug = params?.slug;
+  const { lang, dict } = useLanguage();
 
-  const room = useMemo(() => {
-    return rooms.find((r) => r.slug === slug);
+  const [room, setRoom] = useState<Room | null | undefined>(undefined);
+  const [checkIn, setCheckIn] = useState(todayPlus(7));
+  const [checkOut, setCheckOut] = useState(todayPlus(9));
+
+  useEffect(() => {
+    if (!slug) return;
+    getRoomBySlug(slug).then((found) => setRoom(found ?? null));
   }, [slug]);
 
-  if (!slug || !room) {
+  const nights = useMemo(() => diffInNights(checkIn, checkOut), [checkIn, checkOut]);
+
+  if (room === null) {
     notFound();
   }
 
-  const [nights] = useState(2);
+  const handleReserve = () => {
+    if (!room) return;
+    const searchParams = new URLSearchParams({
+      room: room.slug,
+      checkIn,
+      checkOut,
+    });
+    router.push(`/booking?${searchParams.toString()}`);
+  };
+
+  if (room === undefined) {
+    return (
+      <main className="bg-[#050505] text-white min-h-screen flex items-center justify-center">
+        <p className="font-serif italic text-xl text-slate-600">{dict.roomDetail.preparing}</p>
+      </main>
+    );
+  }
+
+  const roomName = pickLocale(lang, room.nameId, room.nameEn);
 
   return (
     <main className="bg-[#050505] text-white min-h-screen selection:bg-amber-500/30">
@@ -35,31 +78,30 @@ export default function RoomDetail() {
             className="group inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.6em] text-slate-600 hover:text-amber-500 transition-all"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-2 transition-transform" />
-            The Collection
+            {dict.roomDetail.theCollection}
           </Link>
         </div>
 
         {/* --- 03. THE MASTER GALLERY (Fixed Layout, Improved Depth) --- */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 min-h-[75vh] mb-40">
           <div className="md:col-span-8 overflow-hidden relative group">
-             {/* Overlay Label */}
             <div className="absolute top-8 left-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
               <span className="text-[10px] tracking-[0.5em] uppercase bg-black/40 backdrop-blur-md px-4 py-2 border border-white/10">
-                Main Sanctuary
+                {dict.roomDetail.mainSanctuary}
               </span>
             </div>
-            
+
             <img
               src={room.gallery[0].url}
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[2.5s] scale-105 group-hover:scale-100"
-              alt={room.gallery[0].alt}
+              alt={pickLocale(lang, room.gallery[0].altId, room.gallery[0].altEn)}
             />
           </div>
 
           <div className="md:col-span-4 grid grid-rows-2 gap-4">
             {room.gallery.slice(1, 3).map((img, i) => (
               <div key={i} className="overflow-hidden relative group h-full grayscale hover:grayscale-0 transition-all duration-1000">
-                <img src={img.url} className="w-full h-full object-cover" alt={img.alt} />
+                <img src={img.url} className="w-full h-full object-cover" alt={pickLocale(lang, img.altId, img.altEn)} />
               </div>
             ))}
           </div>
@@ -67,19 +109,17 @@ export default function RoomDetail() {
 
         {/* --- 04. REFINED CONTENT EXPERIENCE --- */}
         <div className="grid lg:grid-cols-12 gap-20 items-start">
-          
           {/* Left Column: Narrative & Details */}
           <div className="lg:col-span-7 space-y-32">
-            
             {/* Split Title Design */}
             <div className="relative">
               <span className="absolute -top-12 left-0 text-[10px] font-bold uppercase tracking-[1em] text-amber-500/50">
                 {room.type}
               </span>
               <h1 className="text-8xl md:text-[11rem] font-serif leading-[0.75] tracking-tighter inline-block">
-                {room.name.split(" ")[0]} 
+                {roomName.split(" ")[0]}
                 <span className="block italic text-zinc-800 md:ml-32 mt-2 group-hover:text-zinc-700 transition-colors">
-                  {room.name.split(" ").slice(1).join(" ")}
+                  {roomName.split(" ").slice(1).join(" ")}
                 </span>
               </h1>
             </div>
@@ -87,10 +127,10 @@ export default function RoomDetail() {
             {/* Quote & Body */}
             <div className="max-w-xl">
               <p className="text-3xl font-serif italic text-slate-200 leading-tight mb-12">
-                "{room.highlightQuote}"
+                &quot;{pickLocale(lang, room.highlightQuoteId, room.highlightQuoteEn)}&quot;
               </p>
               <div className="space-y-6 text-slate-500 text-sm leading-[2] tracking-wide font-light">
-                <p>{room.description}</p>
+                <p>{pickLocale(lang, room.descriptionId, room.descriptionEn)}</p>
               </div>
             </div>
 
@@ -98,7 +138,7 @@ export default function RoomDetail() {
             <div className="pt-24 border-t border-white/5">
               <div className="flex justify-between items-end mb-16">
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.5em] text-slate-700">
-                  Curated Amenities
+                  {dict.roomDetail.curatedAmenities}
                 </h4>
                 <div className="h-[1px] flex-grow mx-8 bg-white/5" />
               </div>
@@ -109,11 +149,11 @@ export default function RoomDetail() {
                     <div className="flex items-baseline gap-4 mb-3">
                       <span className="text-[10px] font-serif text-amber-500/50">0{i + 1}</span>
                       <h5 className="text-sm font-serif italic text-white group-hover:text-amber-500 transition-colors uppercase tracking-widest">
-                        {f.title}
+                        {pickLocale(lang, f.titleId, f.titleEn)}
                       </h5>
                     </div>
                     <p className="text-[10px] uppercase tracking-widest text-slate-600 pl-8 leading-relaxed">
-                      {f.description}
+                      {pickLocale(lang, f.descriptionId, f.descriptionEn)}
                     </p>
                   </div>
                 ))}
@@ -126,49 +166,68 @@ export default function RoomDetail() {
             <div className="bg-[#080808] border border-white/5 p-12 relative overflow-hidden">
               {/* Decorative accent */}
               <div className="absolute top-0 right-0 w-1 h-20 bg-amber-500" />
-              
+
               <div className="space-y-12">
                 <div className="flex justify-between items-start">
                   <div className="space-y-2">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-amber-500">Nightly Rate</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-amber-500">{dict.roomDetail.nightlyRate}</p>
                     <p className="text-5xl font-serif tracking-tighter text-white">
                       IDR {(room.price / 1000000).toFixed(1)}M
                     </p>
                   </div>
                   <div className="text-right space-y-1">
-                    <p className="text-[8px] uppercase tracking-[0.3em] text-slate-600 text-nowrap">Max Capacity</p>
-                    <p className="text-sm font-serif italic">{room.guests} Persons</p>
+                    <p className="text-[8px] uppercase tracking-[0.3em] text-slate-600 text-nowrap">{dict.roomDetail.maxCapacity}</p>
+                    <p className="text-sm font-serif italic">{room.maxGuests} {dict.roomDetail.personsSuffix}</p>
                   </div>
                 </div>
 
                 <div className="space-y-4 pt-10 border-t border-white/5">
                   <div className="grid grid-cols-2 gap-px bg-white/5">
-                    <div className="bg-[#080808] p-6 hover:bg-zinc-900 transition-colors cursor-pointer">
-                      <p className="text-[8px] uppercase tracking-[0.3em] text-slate-500 mb-2">Check In</p>
-                      <p className="text-xs font-serif italic">14 Feb 2026</p>
-                    </div>
-                    <div className="bg-[#080808] p-6 hover:bg-zinc-900 transition-colors cursor-pointer border-l border-white/5">
-                      <p className="text-[8px] uppercase tracking-[0.3em] text-slate-500 mb-2">Check Out</p>
-                      <p className="text-xs font-serif italic">16 Feb 2026</p>
-                    </div>
+                    <label className="bg-[#080808] p-6 hover:bg-zinc-900 transition-colors cursor-pointer block">
+                      <p className="text-[8px] uppercase tracking-[0.3em] text-slate-500 mb-2 flex items-center gap-2">
+                        <Calendar size={10} className="text-amber-500" /> {dict.roomDetail.checkIn}
+                      </p>
+                      <input
+                        type="date"
+                        value={checkIn}
+                        min={todayPlus(0)}
+                        onChange={(e) => setCheckIn(e.target.value)}
+                        className="bg-transparent text-xs font-serif italic outline-none [color-scheme:dark] w-full"
+                      />
+                    </label>
+                    <label className="bg-[#080808] p-6 hover:bg-zinc-900 transition-colors cursor-pointer border-l border-white/5 block">
+                      <p className="text-[8px] uppercase tracking-[0.3em] text-slate-500 mb-2">{dict.roomDetail.checkOut}</p>
+                      <input
+                        type="date"
+                        value={checkOut}
+                        min={checkIn}
+                        onChange={(e) => setCheckOut(e.target.value)}
+                        className="bg-transparent text-xs font-serif italic outline-none [color-scheme:dark] w-full"
+                      />
+                    </label>
                   </div>
                 </div>
 
                 <div className="space-y-6 pt-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-amber-500">Investment</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-amber-500">
+                      {dict.roomDetail.investmentPrefix} ({nights} {nights > 1 ? dict.roomDetail.nights : dict.roomDetail.night})
+                    </span>
                     <span className="text-3xl font-serif text-white">
                       IDR {(room.price * nights).toLocaleString("id-ID")}
                     </span>
                   </div>
-                  
-                  <button className="w-full py-8 bg-white text-black text-[10px] font-bold uppercase tracking-[0.8em] hover:bg-amber-600 hover:text-white transition-all duration-700 relative group overflow-hidden">
-                    <span className="relative z-10">Reserve Now</span>
+
+                  <button
+                    onClick={handleReserve}
+                    className="w-full py-8 bg-white text-black text-[10px] font-bold uppercase tracking-[0.8em] hover:bg-amber-600 hover:text-white transition-all duration-700 relative group overflow-hidden"
+                  >
+                    <span className="relative z-10">{dict.roomDetail.reserveNow}</span>
                     <div className="absolute inset-0 bg-amber-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                   </button>
-                  
+
                   <p className="text-center text-[8px] uppercase tracking-[0.4em] text-slate-600 italic">
-                    All inclusive of luxury taxes & service
+                    {dict.roomDetail.taxNote}
                   </p>
                 </div>
               </div>

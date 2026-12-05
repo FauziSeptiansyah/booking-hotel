@@ -2,18 +2,23 @@
 import React from "react";
 import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
 import Link from "next/link";
-import { privacy_policy } from "@/src/data/data"; // ← pakai data baru
+import { seedPrivacyPolicy as privacy_policy } from "@/src/data/seed";
+import { useLanguage } from "@/src/context/LanguageContext";
+import { pickLocale } from "@/src/lib/locale.helper";
 
 export default function PrivacyPage() {
+  const { lang, dict } = useLanguage();
 
   const sections = privacy_policy.sections
     .filter((section) => section.is_active)
     .sort((a, b) => a.sort_order - b.sort_order);
 
   const lastUpdated = new Date(privacy_policy.last_updated).toLocaleDateString(
-    "en-US",
+    lang === "id" ? "id-ID" : "en-US",
     { year: "numeric", month: "long", day: "numeric" }
   );
+
+  const title = pickLocale(lang, privacy_policy.title_id, privacy_policy.title_en);
 
   return (
     <main className="bg-[#050505] min-h-screen text-white selection:bg-amber-500/30 font-sans overflow-x-hidden">
@@ -39,34 +44,34 @@ export default function PrivacyPage() {
               size={14}
               className="group-hover:-translate-x-2 transition-transform"
             />
-            Back to Sanctuary
+            {dict.common.backToSanctuary}
           </Link>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-20">
-          
+
           {/* --- LEFT SIDE: HEADER --- */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
               <span className="text-amber-500 font-bold tracking-[0.8em] uppercase text-[9px] block">
-                Legal Document
+                {dict.privacy.legalDocument}
               </span>
               <h1 className="text-6xl md:text-8xl font-serif italic tracking-tighter leading-[0.8]">
-                {privacy_policy.title.split(" ")[0]} <br />
+                {title.split(" ")[0]} <br />
                 <span className="text-slate-800 not-italic">
-                  & {privacy_policy.title.split(" ")[1]}.
+                  {title.split(" ").slice(1).join(" ")}
                 </span>
               </h1>
             </div>
             <p className="text-slate-500 text-[10px] uppercase tracking-[0.4em] leading-relaxed max-w-xs font-bold pt-4">
-              Refinement of digital and personal confidentiality — Edition {privacy_policy.version}
+              {dict.privacy.editionPrefix} {privacy_policy.version}
             </p>
 
             <div className="hidden lg:block pt-12">
               <div className="w-20 h-[1px] bg-amber-500/30 mb-8" />
               <Lock className="text-slate-800 mb-4" size={32} />
               <p className="text-[9px] uppercase tracking-[0.3em] text-slate-700 italic max-w-[180px]">
-                "Absolute discretion is the ultimate form of hospitality."
+                {dict.privacy.founderQuoteNote}
               </p>
             </div>
           </div>
@@ -80,11 +85,11 @@ export default function PrivacyPage() {
                     {i + 1}.
                   </span>
                   <h3 className="text-[10px] font-bold uppercase tracking-[0.5em] text-white">
-                    {privacyItem.title}
+                    {pickLocale(lang, privacyItem.title_id, privacyItem.title_en)}
                   </h3>
                 </div>
                 <p className="text-slate-400 font-serif italic text-xl leading-relaxed">
-                  {privacyItem.content}
+                  {pickLocale(lang, privacyItem.content_id, privacyItem.content_en)}
                 </p>
               </section>
             ))}
@@ -99,12 +104,10 @@ export default function PrivacyPage() {
                 </div>
                 <div className="space-y-3">
                   <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-white">
-                    Trust Guarantee
+                    {dict.privacy.trustGuarantee}
                   </p>
                   <p className="text-xs text-slate-500 leading-relaxed italic font-serif max-w-md">
-                    Last updated: {lastUpdated}. For further legal inquiries,
-                    please contact our private legal department through your
-                    personal concierge channel.
+                    {dict.privacy.lastUpdatedPrefix}: {lastUpdated}. {dict.privacy.legalInquiryNote}
                   </p>
                 </div>
               </div>

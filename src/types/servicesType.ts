@@ -1,9 +1,12 @@
 export interface Service {
   id: number;
   slug: string;
-  name: string;
-  summary: string;        // short seo description
-  description: string;    // full content
+  nameId: string;
+  nameEn: string;
+  summaryId: string;        // short seo description
+  summaryEn: string;
+  descriptionId: string;    // full content
+  descriptionEn: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -12,7 +15,8 @@ export interface Service {
 export interface DashboardQuickAction {
   id: number;
   slug: string;
-  label: string;        // yang ditampilkan di grid
+  labelId: string;        // yang ditampilkan di grid
+  labelEn: string;
   category: "SERVICE" | "ASSISTANCE" | "DINING";
   isActive: boolean;
   createdAt?: string;

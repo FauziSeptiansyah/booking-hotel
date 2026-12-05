@@ -3,14 +3,17 @@ export interface ContactPage {
   slug: string;
 
   hero: {
-    headline: string;
-    subheadline?: string;
+    headlineId: string;
+    headlineEn: string;
+    subheadlineId?: string;
+    subheadlineEn?: string;
   };
 
   contactMethods: {
     id: string;
     type: "phone" | "whatsapp" | "location";
-    label: string;
+    labelId: string;
+    labelEn: string;
     value: string;
     url?: string;
   }[];
@@ -21,16 +24,20 @@ export interface ContactPage {
   }[];
 
   map: {
-    title: string;
+    titleId: string;
+    titleEn: string;
     latitude: number;
     longitude: number;
     embedUrl: string;
-    address: string;
+    addressId: string;
+    addressEn: string;
   };
 
   seo: {
-    metaTitle: string;
-    metaDescription: string;
+    metaTitleId: string;
+    metaTitleEn: string;
+    metaDescriptionId: string;
+    metaDescriptionEn: string;
   };
 
   status?: "draft" | "published";

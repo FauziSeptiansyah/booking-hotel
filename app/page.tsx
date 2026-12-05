@@ -59,7 +59,7 @@ export default function SplashScreen() {
           
           <div className="relative">
              <h1 className="text-8xl md:text-[11rem] font-serif tracking-tighter leading-none italic font-light">
-               L'Éclat<span className="text-slate-800 not-italic">.</span>
+               L&apos;Éclat<span className="text-slate-800 not-italic">.</span>
              </h1>
           </div>
           

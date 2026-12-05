@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Toaster } from "sonner";
+import { AuthProvider } from "@/src/providers/AuthProvider";
+import { LanguageProvider } from "@/src/context/LanguageContext";
 import "./globals.css";
-import { LanguageProvider } from "@/languange/context/LanguageContext";
 
 // Font Sans untuk teks fungsional/kecil
 const inter = Inter({
@@ -44,11 +46,24 @@ export default function RootLayout({
         `}
       >
         {/* Konten Utama */}
-        <div className="relative min-h-screen">
-          {/* <LanguageProvider> */}
-          {children}
-          {/* </LanguageProvider> */}
-        </div>
+        <LanguageProvider>
+          <AuthProvider>
+            <div className="relative min-h-screen">
+              {children}
+            </div>
+            <Toaster
+              theme="dark"
+              position="top-center"
+              toastOptions={{
+                style: {
+                  background: "#0a0a0a",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  color: "#fff",
+                },
+              }}
+            />
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

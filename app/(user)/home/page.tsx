@@ -1,16 +1,24 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
-import { rooms, services, promotions } from "@/src/data/data";
-import HeroBanner from "@/src/components/HeroBanner";
-import ServiceGrid from "@/src/components/ServiceGrid";
-import Promotion from "@/src/components/Promotion";
-import TestimonialSlider from "@/src/components/TestimonialSlider";
+import { ArrowRight } from "lucide-react";
+import { seedRooms } from "@/src/data/seed";
+import HeroBanner from "@/src/features/home/components/HeroBanner";
+import ServiceGrid from "@/src/features/home/components/ServiceGrid";
+import Promotion from "@/src/features/home/components/Promotion";
+import TestimonialSlider from "@/src/features/home/components/TestimonialSlider";
+import { useLanguage } from "@/src/context/LanguageContext";
+import { pickLocale } from "@/src/lib/locale.helper";
 
 export default function Home() {
+  const { lang, dict } = useLanguage();
+
   // Find the most booked room
-  const mostBookedRoom = rooms.reduce((prev, current) => {
+  const mostBookedRoom = seedRooms.reduce((prev, current) => {
     return prev.totalBookings > current.totalBookings ? prev : current;
   });
+
+  const roomName = pickLocale(lang, mostBookedRoom.nameId, mostBookedRoom.nameEn);
 
   return (
     <main className="bg-[#050505] text-white selection:bg-amber-500/30">
@@ -26,12 +34,12 @@ export default function Home() {
               <img
                 src={mostBookedRoom.gallery[0].url}
                 className="w-full h-full object-cover transition-transform duration-[4s] group-hover:scale-105"
-                alt={mostBookedRoom.gallery[0].alt}
+                alt={pickLocale(lang, mostBookedRoom.gallery[0].altId, mostBookedRoom.gallery[0].altEn)}
               />
             </div>
             {/* Ghost Text behind Image */}
             <span className="absolute -top-20 -right-10 text-[180px] font-serif italic text-white/[0.02] select-none pointer-events-none uppercase">
-              {mostBookedRoom.name}
+              {roomName}
             </span>
           </div>
 
@@ -40,29 +48,26 @@ export default function Home() {
               <h2 className="text-5xl font-serif italic leading-tight">
                 The{" "}
                 <span className="not-italic text-slate-700">
-                  {mostBookedRoom.name}
+                  {roomName}
                 </span>{" "}
                 <br /> {mostBookedRoom.type} Reserve.
               </h2>
               <div className="w-12 h-[1px] bg-amber-500/50" />
             </div>
             <p className="text-slate-500 text-lg font-light leading-relaxed font-serif italic">
-              {mostBookedRoom.description}
+              {pickLocale(lang, mostBookedRoom.descriptionId, mostBookedRoom.descriptionEn)}
             </p>
-            <button className="inline-flex items-center gap-6 group">
+            <Link href={`/rooms/${mostBookedRoom.slug}`} className="inline-flex items-center gap-6 group">
               <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-white/40 group-hover:text-amber-500 transition-colors">
-                Enter The Space
+                {dict.home.hero.enterTheSpace}
               </span>
-              <Link
-                href={`/rooms/${mostBookedRoom.slug}`}
-                className="w-10 h-10 rounded-full border border-white/5 flex items-center justify-center group-hover:border-amber-500 transition-all"
-              >
+              <span className="w-10 h-10 rounded-full border border-white/5 flex items-center justify-center group-hover:border-amber-500 transition-all">
                 <ArrowRight
                   size={14}
                   className="group-hover:translate-x-1 transition-transform"
                 />
-              </Link>
-            </button>
+              </span>
+            </Link>
           </div>
         </div>
       </section>

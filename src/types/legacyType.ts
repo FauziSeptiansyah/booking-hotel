@@ -3,47 +3,62 @@ export interface BrandStory {
   slug: string;
 
   hero: {
-    headline: string;
-    subheadline?: string;
-    description: string;
+    headlineId: string;
+    headlineEn: string;
+    subheadlineId?: string;
+    subheadlineEn?: string;
+    descriptionId: string;
+    descriptionEn: string;
   };
 
   milestones: {
     id: string;
     year: number;
-    title: string;
-    description: string;
+    titleId: string;
+    titleEn: string;
+    descriptionId: string;
+    descriptionEn: string;
   }[];
 
   archive: {
     referenceCode: string;
-    collectionName: string;
+    collectionNameId: string;
+    collectionNameEn: string;
     media: {
       url: string;
-      alt: string;
+      altId: string;
+      altEn: string;
     };
   };
 
   founderQuote: {
-    quote: string;
+    quoteId: string;
+    quoteEn: string;
     authorName: string;
-    authorTitle?: string;
+    authorTitleId?: string;
+    authorTitleEn?: string;
     year?: number;
-    summary: string;
+    summaryId: string;
+    summaryEn: string;
   };
 
   callToAction: {
-    headline: string;
-    description?: string;
+    headlineId: string;
+    headlineEn: string;
+    descriptionId?: string;
+    descriptionEn?: string;
     button: {
-      label: string;
+      labelId: string;
+      labelEn: string;
       url: string;
     };
   };
 
   seo: {
-    metaTitle: string;
-    metaDescription: string;
+    metaTitleId: string;
+    metaTitleEn: string;
+    metaDescriptionId: string;
+    metaDescriptionEn: string;
   };
 
   status?: "draft" | "published";

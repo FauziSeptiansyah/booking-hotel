@@ -2,7 +2,8 @@
 
 export interface Media {
   url: string;
-  alt: string;
+  altId: string;
+  altEn: string;
 }
 
 export type RoomType = "master" | "villa" | "private";
@@ -10,8 +11,10 @@ export type RoomType = "master" | "villa" | "private";
 // ================= AMENITY =================
 
 export interface Amenity {
-  title: string;
-  description: string;
+  titleId: string;
+  titleEn: string;
+  descriptionId: string;
+  descriptionEn: string;
 }
 
 // ================= ROOM =================
@@ -19,15 +22,19 @@ export interface Amenity {
 export interface Room {
   id: number;
   slug: string;
-  name: string;
+  nameId: string;
+  nameEn: string;
   type: RoomType;
   price: number;              // in IDR (integer)
   sizeSqm: number;            // numeric for filtering
   maxGuests: number;          // numeric
   totalBookings: number;      // numeric for popularity
-  summary: string;            // short seo-friendly intro
-  description: string;        // long content
-  highlightQuote: string;
+  summaryId: string;          // short seo-friendly intro
+  summaryEn: string;
+  descriptionId: string;      // long content
+  descriptionEn: string;
+  highlightQuoteId: string;
+  highlightQuoteEn: string;
   amenities: Amenity[];
   gallery: Media[];
   createdAt?: string;

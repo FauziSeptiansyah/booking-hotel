@@ -1,0 +1,183 @@
+{
+  "nav": {
+    "sanctuary": "Sanktuari",
+    "collection": "Koleksi",
+    "legacy": "Warisan",
+    "contact": "Kontak",
+    "search": "Cari",
+    "account": "Akun",
+    "identity": "Identitas"
+  },
+  "footer": {
+    "tagline": "Sanktuari privat untuk jiwa yang berkelas. Rasakan transendensi di setiap detail.",
+    "navigation": "Navigasi",
+    "resources": "Sumber Daya",
+    "social": "Sosial",
+    "faq": "Tanya Jawab",
+    "privacy": "Privasi",
+    "rights": "L'Éclat Global Group",
+    "designedFor": "Dirancang untuk Kedaulatan",
+    "refCode": "Kode Ref.: OBS-001"
+  },
+  "auth": {
+    "login": {
+      "title": "Masuk",
+      "subtitle": "Identitas.",
+      "email": "Alamat Email",
+      "password": "Kata Sandi",
+      "forgot": "Lupa?",
+      "submit": "Masuk ke Akun",
+      "newResident": "Penghuni Baru?",
+      "createAccount": "Buat Akun",
+      "demoResident": "Demo Penghuni",
+      "demoAdmin": "Demo Admin"
+    },
+    "register": {
+      "title": "Daftar",
+      "subtitle": "Keanggotaan.",
+      "firstName": "Nama Depan",
+      "lastName": "Nama Belakang",
+      "email": "Alamat Email",
+      "password": "Kata Sandi",
+      "confirmPassword": "Ulangi Kata Sandi",
+      "submit": "Mulai Perjalanan",
+      "alreadyMember": "Sudah Menjadi Anggota?",
+      "signIn": "Masuk"
+    },
+    "forgotPassword": {
+      "title": "Pemulihan",
+      "subtitle": "Akses.",
+      "description": "Masukkan email akun Anda. Kami akan mengirimkan tautan untuk membuat kata sandi baru.",
+      "email": "Alamat Email",
+      "submit": "Kirim Tautan Reset",
+      "remembered": "Ingat kata sandi Anda?",
+      "signIn": "Masuk",
+      "sentPrefix": "Jika",
+      "sentSuffix": "terdaftar, tautan reset kata sandi telah dikirim. Periksa kotak masuk Anda.",
+      "demoModeTitle": "Mode Demo — tidak ada server email sungguhan",
+      "demoModeBody": "Klik tautan berikut untuk melanjutkan reset kata sandi:",
+      "backToSignIn": "Kembali ke Halaman Masuk"
+    },
+    "resetPassword": {
+      "title": "Atur Ulang",
+      "subtitle": "Kata Sandi.",
+      "description": "Buat kata sandi baru untuk akun Anda. Semua sesi aktif akan otomatis keluar setelah ini.",
+      "newPassword": "Kata Sandi Baru",
+      "confirmPassword": "Konfirmasi Kata Sandi Baru",
+      "submit": "Atur Ulang Kata Sandi",
+      "invalidToken": "Tautan reset tidak valid — token tidak ditemukan.",
+      "requestNew": "Minta tautan baru"
+    },
+    "secureFooter": "Koneksi Terenkripsi Aman — L'Éclat Vault v2.0"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "back": "Kembali",
+    "backToSanctuary": "Kembali ke Sanctuary"
+  },
+  "home": {
+    "hero": {
+      "enterTheSpace": "Masuki Ruang"
+    },
+    "services": {
+      "marquee": "Layanan Senyap — Privasi Mutlak — Gastronomi Khusus — Void Arsitektural —"
+    }
+  },
+  "rooms": {
+    "eyebrow": "Koleksi",
+    "titleLine1": "Sanctuary",
+    "titleLine2": "Kami.",
+    "filteredByPrefix": "Difilter oleh:",
+    "minGuestsTemplate": "Min. {count} Tamu",
+    "clearFilter": "Hapus Filter",
+    "sortByLabel": "Urutkan",
+    "sort": {
+      "default": "Default",
+      "nameAsc": "Nama: A - Z",
+      "nameDesc": "Nama: Z - A",
+      "priceAsc": "Harga: Rendah ke Tinggi",
+      "priceDesc": "Harga: Tinggi ke Rendah"
+    },
+    "filters": {
+      "all": "Semua Suite",
+      "master": "Master",
+      "villa": "Villa",
+      "private": "Private"
+    },
+    "availableUnitsSuffix": "Unit Tersedia",
+    "curating": "Menata sanctuary...",
+    "noMatch": "Tidak ada sanctuary yang sesuai kriteria Anda.",
+    "resetDiscovery": "Atur Ulang Pencarian",
+    "guestsLabel": "Tamu",
+    "search": {
+      "identity": "Identitas",
+      "searchPlaceholder": "Cari berdasarkan nama...",
+      "sanctuaryType": "Tipe Sanctuary",
+      "checkIn": "Check In",
+      "personnel": "Personel",
+      "personSuffix": "Orang",
+      "personsSuffix": "Orang",
+      "unveil": "Ungkap Sanctuary",
+      "close": "[ Tutup ]"
+    }
+  },
+  "roomDetail": {
+    "theCollection": "Koleksi",
+    "mainSanctuary": "Sanctuary Utama",
+    "curatedAmenities": "Fasilitas Pilihan",
+    "nightlyRate": "Tarif per Malam",
+    "maxCapacity": "Kapasitas Maksimal",
+    "personsSuffix": "Orang",
+    "checkIn": "Check In",
+    "checkOut": "Check Out",
+    "investmentPrefix": "Investasi",
+    "night": "Malam",
+    "nights": "Malam",
+    "reserveNow": "Pesan Sekarang",
+    "taxNote": "Sudah termasuk pajak & layanan mewah",
+    "preparing": "Menyiapkan sanctuary..."
+  },
+  "contact": {
+    "backToSanctuary": "Kembali ke Sanctuary",
+    "eyebrow": "Kontak",
+    "socialChannels": "Kanal Sosial",
+    "form": {
+      "yourIdentity": "Identitas Anda",
+      "namePlaceholder": "Nama atau Organisasi",
+      "digitalMail": "Surel Digital",
+      "theMessage": "Pesan Anda",
+      "messagePlaceholder": "Bagaimana kami dapat membantu masa menginap Anda?",
+      "consentNote": "Dengan mengirimkan ini, Anda menyetujui protokol pengelolaan data privat kami.",
+      "submitInquiry": "Kirim Pertanyaan",
+      "sendAnother": "Kirim Pertanyaan Lain",
+      "receivedTitle": "Pesan Anda telah kami terima.",
+      "receivedBody": "Concierge kami akan segera menghubungi Anda."
+    }
+  },
+  "faq": {
+    "supportCenter": "Pusat Bantuan",
+    "titleLine1": "Pertanyaan",
+    "titleLine2": "Umum.",
+    "description": "Semua yang perlu Anda ketahui tentang pengalaman L'Éclat dan protokol keanggotaan.",
+    "stillNeedHelp": "Masih butuh bantuan?",
+    "contactConcierge": "Hubungi Concierge Pribadi Kami"
+  },
+  "privacy": {
+    "legalDocument": "Dokumen Hukum",
+    "editionPrefix": "Penyempurnaan kerahasiaan digital dan pribadi — Edisi",
+    "founderQuoteNote": "\"Kerahasiaan mutlak adalah bentuk tertinggi dari keramahtamahan.\"",
+    "trustGuarantee": "Jaminan Kepercayaan",
+    "lastUpdatedPrefix": "Terakhir diperbarui",
+    "legalInquiryNote": "Untuk pertanyaan hukum lebih lanjut, silakan hubungi departemen hukum pribadi kami melalui saluran concierge pribadi Anda."
+  },
+  "legacy": {
+    "foundersNote": "Catatan Pendiri",
+    "refNoPrefix": "No. Ref."
+  },
+  "account": {
+    "confirmedBooking": "Reservasi Terkonfirmasi",
+    "residencyPeriod": "Periode Hunian",
+    "freeCancellationUntil": "Pembatalan gratis hingga",
+    "cancelReservation": "Batalkan Reservasi"
+  }
+}

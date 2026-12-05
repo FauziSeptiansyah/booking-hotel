@@ -1,20 +1,22 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { useLanguage } from "@/src/context/LanguageContext";
 
 export default function Footer() {
+  const { dict } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const navigationLinks = [
-    { name: "Collection", href: "/rooms" },
-    { name: "Legacy", href: "/legacy" },
-    { name: "Sanctuary", href: "/home" },
+    { name: dict.nav.collection, href: "/rooms" },
+    { name: dict.nav.legacy, href: "/legacy" },
+    { name: dict.nav.sanctuary, href: "/home" },
   ];
 
   const resourceLinks = [
-    { name: "FAQ", href: "/faq" },
-    { name: "Privacy", href: "/privacy" },
-    { name: "Contact", href: "/contact" },
+    { name: dict.footer.faq, href: "/faq" },
+    { name: dict.footer.privacy, href: "/privacy" },
+    { name: dict.nav.contact, href: "/contact" },
   ];
 
   const socialLinks = [
@@ -29,7 +31,7 @@ export default function Footer() {
       
       {/* Background Decorative Text */}
       <div className="absolute right-[-5%] bottom-[-2%] text-[15vw] font-serif italic text-white/[0.02] select-none pointer-events-none uppercase tracking-tighter">
-        L'Éclat.
+        L&apos;Éclat.
       </div>
 
       <div className="max-w-[1400px] mx-auto relative z-10">
@@ -38,18 +40,17 @@ export default function Footer() {
           {/* BRAND AREA */}
           <div className="md:col-span-5 space-y-8">
             <h2 className="text-3xl font-serif font-bold tracking-[0.4em] text-white uppercase">
-              L'Éclat
+              L&apos;Éclat
             </h2>
             <p className="text-slate-500 text-[10px] uppercase tracking-[0.4em] leading-relaxed max-w-xs font-bold italic">
-              A private sanctuary for the refined soul. <br />
-              Experience transcendence in every detail.
+              {dict.footer.tagline}
             </p>
           </div>
 
           {/* NAVIGATION LINKS */}
           <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-8">
             <div className="space-y-6">
-              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">Navigation</h4>
+              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">{dict.footer.navigation}</h4>
               <ul className="space-y-4">
                 {navigationLinks.map((item) => (
                   <li key={item.name}>
@@ -62,7 +63,7 @@ export default function Footer() {
             </div>
 
             <div className="space-y-6">
-              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">Resources</h4>
+              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">{dict.footer.resources}</h4>
               <ul className="space-y-4">
                 {resourceLinks.map((item) => (
                   <li key={item.name}>
@@ -75,7 +76,7 @@ export default function Footer() {
             </div>
 
             <div className="space-y-6 col-span-2 md:col-span-1">
-              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">Social</h4>
+              <h4 className="text-amber-500 text-[9px] font-bold uppercase tracking-[0.6em] mb-8">{dict.footer.social}</h4>
               <ul className="space-y-4">
                 {socialLinks.map((item) => (
                   <li key={item.name}>
@@ -93,16 +94,16 @@ export default function Footer() {
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center gap-6">
              <span className="text-[8px] uppercase tracking-[0.8em] text-slate-700">
-                &copy; {currentYear} L'Éclat Global Group
+                &copy; {currentYear} {dict.footer.rights}
              </span>
           </div>
 
           <div className="flex gap-12">
             <p className="text-[8px] uppercase tracking-[0.4em] text-slate-800 italic">
-              Designed for Sovereignty
+              {dict.footer.designedFor}
             </p>
             <p className="text-[8px] uppercase tracking-[0.4em] text-slate-800">
-              Ref. Code: OBS-001
+              {dict.footer.refCode}
             </p>
           </div>
         </div>

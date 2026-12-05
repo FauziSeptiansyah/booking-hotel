@@ -1,0 +1,183 @@
+{
+  "nav": {
+    "sanctuary": "Sanctuary",
+    "collection": "Collection",
+    "legacy": "Legacy",
+    "contact": "Contact",
+    "search": "Search",
+    "account": "Account",
+    "identity": "Identity"
+  },
+  "footer": {
+    "tagline": "A private sanctuary for the refined soul. Experience transcendence in every detail.",
+    "navigation": "Navigation",
+    "resources": "Resources",
+    "social": "Social",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "rights": "L'Éclat Global Group",
+    "designedFor": "Designed for Sovereignty",
+    "refCode": "Ref. Code: OBS-001"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Identity.",
+      "email": "Email Address",
+      "password": "Password",
+      "forgot": "Forgot?",
+      "submit": "Access Account",
+      "newResident": "New Resident?",
+      "createAccount": "Create Account",
+      "demoResident": "Demo Resident",
+      "demoAdmin": "Demo Admin"
+    },
+    "register": {
+      "title": "Register",
+      "subtitle": "Membership.",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Re-Password",
+      "submit": "Begin Journey",
+      "alreadyMember": "Already a Member?",
+      "signIn": "Sign In"
+    },
+    "forgotPassword": {
+      "title": "Recover",
+      "subtitle": "Access.",
+      "description": "Enter your account email. We'll send you a link to set a new password.",
+      "email": "Email Address",
+      "submit": "Send Reset Link",
+      "remembered": "Remembered your password?",
+      "signIn": "Sign In",
+      "sentPrefix": "If",
+      "sentSuffix": "is registered, a password reset link has been sent. Check your inbox.",
+      "demoModeTitle": "Demo Mode — no real email server",
+      "demoModeBody": "Click the link below to continue resetting your password:",
+      "backToSignIn": "Back to Sign In"
+    },
+    "resetPassword": {
+      "title": "Reset",
+      "subtitle": "Password.",
+      "description": "Create a new password for your account. All active sessions will be signed out after this.",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "submit": "Reset Password",
+      "invalidToken": "This reset link is invalid — no token found.",
+      "requestNew": "Request a new link"
+    },
+    "secureFooter": "Secure Encrypted Connection — L'Éclat Vault v2.0"
+  },
+  "common": {
+    "loading": "Loading...",
+    "back": "Back",
+    "backToSanctuary": "Back to Sanctuary"
+  },
+  "home": {
+    "hero": {
+      "enterTheSpace": "Enter The Space"
+    },
+    "services": {
+      "marquee": "Silent Service — Absolute Privacy — Bespoke Gastronomy — Architectural Void —"
+    }
+  },
+  "rooms": {
+    "eyebrow": "Collection",
+    "titleLine1": "Our",
+    "titleLine2": "Sanctuaries.",
+    "filteredByPrefix": "Filtered by:",
+    "minGuestsTemplate": "Min. {count} Guests",
+    "clearFilter": "Clear Filter",
+    "sortByLabel": "Sort by",
+    "sort": {
+      "default": "Default",
+      "nameAsc": "Name: A - Z",
+      "nameDesc": "Name: Z - A",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
+    "filters": {
+      "all": "All Suites",
+      "master": "Master",
+      "villa": "Villa",
+      "private": "Private"
+    },
+    "availableUnitsSuffix": "Available Units",
+    "curating": "Curating sanctuaries...",
+    "noMatch": "No sanctuaries match your criteria.",
+    "resetDiscovery": "Reset Discovery",
+    "guestsLabel": "Guests",
+    "search": {
+      "identity": "Identity",
+      "searchPlaceholder": "Search by name...",
+      "sanctuaryType": "Sanctuary Type",
+      "checkIn": "Check In",
+      "personnel": "Personnel",
+      "personSuffix": "Person",
+      "personsSuffix": "Persons",
+      "unveil": "Unveil Sanctuary",
+      "close": "[ Close ]"
+    }
+  },
+  "roomDetail": {
+    "theCollection": "The Collection",
+    "mainSanctuary": "Main Sanctuary",
+    "curatedAmenities": "Curated Amenities",
+    "nightlyRate": "Nightly Rate",
+    "maxCapacity": "Max Capacity",
+    "personsSuffix": "Persons",
+    "checkIn": "Check In",
+    "checkOut": "Check Out",
+    "investmentPrefix": "Investment",
+    "night": "Night",
+    "nights": "Nights",
+    "reserveNow": "Reserve Now",
+    "taxNote": "All inclusive of luxury taxes & service",
+    "preparing": "Preparing sanctuary..."
+  },
+  "contact": {
+    "backToSanctuary": "Back to Sanctuary",
+    "eyebrow": "Contact",
+    "socialChannels": "Social Channels",
+    "form": {
+      "yourIdentity": "Your Identity",
+      "namePlaceholder": "Name or Organization",
+      "digitalMail": "Digital Mail",
+      "theMessage": "The Message",
+      "messagePlaceholder": "How may we assist your stay?",
+      "consentNote": "By sending this, you agree to our private data handling protocols.",
+      "submitInquiry": "Submit Inquiry",
+      "sendAnother": "Send Another Inquiry",
+      "receivedTitle": "Your message has been received.",
+      "receivedBody": "Our concierge will reach out to you shortly."
+    }
+  },
+  "faq": {
+    "supportCenter": "Support Center",
+    "titleLine1": "Common",
+    "titleLine2": "Questions.",
+    "description": "Everything you need to know about the L'Éclat experience and residency protocols.",
+    "stillNeedHelp": "Still need assistance?",
+    "contactConcierge": "Contact our Private Concierge"
+  },
+  "privacy": {
+    "legalDocument": "Legal Document",
+    "editionPrefix": "Refinement of digital and personal confidentiality — Edition",
+    "founderQuoteNote": "\"Absolute discretion is the ultimate form of hospitality.\"",
+    "trustGuarantee": "Trust Guarantee",
+    "lastUpdatedPrefix": "Last updated",
+    "legalInquiryNote": "For further legal inquiries, please contact our private legal department through your personal concierge channel."
+  },
+  "legacy": {
+    "foundersNote": "Founder's Note",
+    "refNoPrefix": "Ref. No."
+  },
+  "account": {
+    "confirmedBooking": "Confirmed Booking",
+    "residencyPeriod": "Residency Period",
+    "freeCancellationUntil": "Free cancellation until",
+    "cancelReservation": "Cancel Reservation"
+  }
+}

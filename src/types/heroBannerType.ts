@@ -1,12 +1,15 @@
 export interface Media {
   url: string;          // sekarang string URL
-  alt: string;          // SEO & accessibility
+  altId: string;        // SEO & accessibility
+  altEn: string;
 }
 
 export interface HeroBanner {
   id: number;
-  eyebrow: string;
-  title: string;
+  eyebrowId: string;
+  eyebrowEn: string;
+  titleId: string;
+  titleEn: string;
   image: Media;
   createdAt?: string;
   updatedAt?: string;

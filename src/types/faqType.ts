@@ -1,11 +1,15 @@
 export interface FaqEntity {
-  id: number; 
+  id: number;
   slug: string; // for SEO & routing
-  question: string;
-  answer: string;
+  question_id: string;
+  question_en: string;
+  answer_id: string;
+  answer_en: string;
 
-  meta_title: string;
-  meta_description: string;
+  meta_title_id: string;
+  meta_title_en: string;
+  meta_description_id: string;
+  meta_description_en: string;
 
   sort_order: number;
   is_active: boolean;

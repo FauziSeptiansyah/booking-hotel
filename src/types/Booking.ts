@@ -22,6 +22,12 @@ export interface Booking {
   status: BookingStatus;
   paymentStatus: PaymentStatus;
   cancellationDeadline?: string;
+  guestName?: string;
+  guestEmail?: string;
+  guestPhone?: string;
+  paymentMethod?: string;
+  voucherCode?: string | null;
+  discountAmount?: number;
   createdAt: string;
   updatedAt: string;
 }
